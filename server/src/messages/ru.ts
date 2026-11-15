@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'Ссылка прячет имя для входа внутри адреса',
   'reason.domain_changed': 'Конечный сайт отличается от начального',
   'reason.opens_app': 'Ссылка пытается открыть другое приложение ({scheme})',
-  'reason.asks_for_payment': 'Страница запрашивает данные карты',
-  'reason.asks_for_password': 'Страница запрашивает пароль',
+  'reason.asks_for_payment': 'Запрашивает данные карты на малоизвестном сайте',
+  'reason.asks_for_password': 'Запрашивает пароль на малоизвестном сайте',
+  'reason.new_domain': { zero: 'Сайт зарегистрирован сегодня', one: 'Сайт зарегистрирован {count} день назад', few: 'Сайт зарегистрирован {count} дня назад', many: 'Сайт зарегистрирован {count} дней назад', other: 'Сайт зарегистрирован {count} дня назад' },
   'reason.many_redirects': {
     one: 'Прошла через {count} перенаправление',
     few: 'Прошла через {count} перенаправления',

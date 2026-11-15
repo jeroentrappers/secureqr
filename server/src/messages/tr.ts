@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'Bağlantı, adresin içinde bir kullanıcı adı gizliyor',
   'reason.domain_changed': 'Başladığı siteden farklı bir sitede bitiyor',
   'reason.opens_app': 'Bağlantı başka bir uygulamayı açmaya çalışıyor ({scheme})',
-  'reason.asks_for_payment': 'Sayfa kart bilgisi istiyor',
-  'reason.asks_for_password': 'Sayfa şifre istiyor',
+  'reason.asks_for_payment': 'Az bilinen bir sitede kart bilgisi istiyor',
+  'reason.asks_for_password': 'Az bilinen bir sitede şifre istiyor',
+  'reason.new_domain': { zero: 'Site bugün kaydedildi', other: 'Site {count} gün önce kaydedildi' },
   'reason.many_redirects': { other: '{count} yönlendirmeden geçti' },
 
   // Kontrol sırasında gösterilen adımlar

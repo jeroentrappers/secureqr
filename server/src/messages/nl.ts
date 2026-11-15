@@ -10,8 +10,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'De link verbergt een aanmeldnaam in het adres',
   'reason.domain_changed': 'Eindigt op een andere site dan waar hij begint',
   'reason.opens_app': 'De link probeert een andere app te openen ({scheme})',
-  'reason.asks_for_payment': 'De pagina vraagt kaartgegevens',
-  'reason.asks_for_password': 'De pagina vraagt een wachtwoord',
+  'reason.asks_for_payment': 'Vraagt kaartgegevens op een weinig bekende site',
+  'reason.asks_for_password': 'Vraagt een wachtwoord op een weinig bekende site',
+  'reason.new_domain': { zero: 'De site is vandaag geregistreerd', one: 'De site is {count} dag geleden geregistreerd', other: 'De site is {count} dagen geleden geregistreerd' },
   'reason.many_redirects': { one: 'Ging via {count} doorverwijzing', other: 'Ging via {count} doorverwijzingen' },
 
   'step.blocklists': 'Dreigingslijsten controleren',

@@ -103,11 +103,21 @@ Verdict reason codes:
 | `lookalike_domain` | danger | Domain uses punycode / look-alike characters |
 | `download` | danger | The link tried to download a file |
 | `embedded_credentials` | danger | URL contains a username/password part |
-| `domain_changed` | caution | Ends at a different site than it starts |
+| `new_domain` | danger with a login or card form, otherwise caution | The final domain was registered less than 30 days ago (RDAP) |
 | `opens_app` | caution | The chain hands over to another app |
-| `many_redirects` | caution | Passed through 3 or more redirects |
-| `asks_for_password` | caution | The page asks for a password |
-| `asks_for_payment` | caution | The page asks for card details |
+| `asks_for_payment` | caution | The page asks for card details on a little-known site |
+| `asks_for_password` | caution | The page asks for a password on a little-known site |
+| `many_redirects` | caution | Passed through 5 or more redirects |
+| `domain_changed` | — | No longer sent. Kept in the message catalogues for older answers |
+
+The verdict judges where a link ends, not the way there. Short links and
+tracking redirects that end somewhere else are normal and give no warning by
+themselves. When the final page is on a **well-known site** (among the 10 000
+most visited registrable domains of the Tranco list, and not a place where
+anyone can publish, such as Google Forms, Dropbox links or `*.wordpress.com`)
+and there is no danger sign, `asks_for_password`, `asks_for_payment`,
+`many_redirects` and `new_domain` are not given: a Google or Instagram login
+page is not a warning sign. Danger signs always count.
 
 Display copy for the banner headline, by level:
 `ok` → "No warning signs found", `caution` → "Check this one",

@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'लिंक पत्त्यात लॉगिन नाव लपवते',
   'reason.domain_changed': 'सुरुवातीपेक्षा वेगळ्या साइटवर पोहोचते',
   'reason.opens_app': 'लिंक दुसरे ॲप उघडण्याचा प्रयत्न करते ({scheme})',
-  'reason.asks_for_payment': 'पेज कार्ड तपशील मागत आहे',
-  'reason.asks_for_password': 'पेज पासवर्ड मागत आहे',
+  'reason.asks_for_payment': 'कमी ओळखीची साइट कार्ड तपशील मागत आहे',
+  'reason.asks_for_password': 'कमी ओळखीची साइट पासवर्ड मागत आहे',
+  'reason.new_domain': { zero: 'साइट आजच नोंदवली गेली', one: 'साइट {count} दिवसापूर्वी नोंदवली गेली', other: 'साइट {count} दिवसांपूर्वी नोंदवली गेली' },
   'reason.many_redirects': { one: '{count} रीडायरेक्टमधून गेली', other: '{count} रीडायरेक्टमधून गेली' },
 
   // Progress of a check, shown while it runs

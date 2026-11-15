@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'Der Link versteckt einen Anmeldenamen in der Adresse',
   'reason.domain_changed': 'Endet auf einer anderen Website als am Anfang',
   'reason.opens_app': 'Der Link will eine andere App öffnen ({scheme})',
-  'reason.asks_for_payment': 'Die Seite fragt nach Kartendaten',
-  'reason.asks_for_password': 'Die Seite fragt nach einem Passwort',
+  'reason.asks_for_payment': 'Fragt auf einer wenig bekannten Seite nach Kartendaten',
+  'reason.asks_for_password': 'Fragt auf einer wenig bekannten Seite nach einem Passwort',
+  'reason.new_domain': { zero: 'Die Seite wurde heute registriert', one: 'Die Seite wurde vor {count} Tag registriert', other: 'Die Seite wurde vor {count} Tagen registriert' },
   'reason.many_redirects': { one: 'Ging über {count} Weiterleitung', other: 'Ging über {count} Weiterleitungen' },
 
   // Progress of a check, shown while it runs

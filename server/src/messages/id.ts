@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'Tautan menyembunyikan nama login di dalam alamat',
   'reason.domain_changed': 'Berakhir di situs yang berbeda dari awalnya',
   'reason.opens_app': 'Tautan mencoba membuka aplikasi lain ({scheme})',
-  'reason.asks_for_payment': 'Halaman meminta data kartu',
-  'reason.asks_for_password': 'Halaman meminta kata sandi',
+  'reason.asks_for_payment': 'Meminta data kartu di situs yang kurang dikenal',
+  'reason.asks_for_password': 'Meminta kata sandi di situs yang kurang dikenal',
+  'reason.new_domain': { zero: 'Situs ini didaftarkan hari ini', other: 'Situs ini didaftarkan {count} hari yang lalu' },
   'reason.many_redirects': { other: 'Melewati {count} pengalihan' },
 
   // Progress of a check, shown while it runs

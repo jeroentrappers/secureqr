@@ -51,7 +51,7 @@ test('verdict reasons keep their values, so they can be translated later', () =>
   const v = judge({
     requestedUrl: 'https://a.example/',
     finalUrl: 'https://b.example/',
-    redirects: 3,
+    redirects: 5,
     hopUrls: [],
     download: false,
     asksPassword: false,
@@ -59,8 +59,8 @@ test('verdict reasons keep their values, so they can be translated later', () =>
     appScheme: null,
   });
   const many = v.reasons.find((r) => r.code === 'many_redirects');
-  assert.deepEqual(many?.params, { count: 3 });
-  assert.equal(many?.message, 'Passed through 3 redirects');
+  assert.deepEqual(many?.params, { count: 5 });
+  assert.equal(many?.message, 'Passed through 5 redirects');
 });
 
 test('errors thrown in English come out translated, unknown ones unchanged', () => {

@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'アドレスの中にログイン名が隠されています',
   'reason.domain_changed': '最初とは別のサイトに行き着きます',
   'reason.opens_app': 'リンクが別のアプリを開こうとしています（{scheme}）',
-  'reason.asks_for_payment': 'ページがカード情報を求めています',
-  'reason.asks_for_password': 'ページがパスワードを求めています',
+  'reason.asks_for_payment': 'あまり知られていないサイトがカード情報を求めています',
+  'reason.asks_for_password': 'あまり知られていないサイトがパスワードを求めています',
+  'reason.new_domain': { zero: 'このサイトは今日登録されたばかりです', other: 'このサイトは{count}日前に登録されました' },
   'reason.many_redirects': { other: 'リダイレクトを{count}回経由しました' },
 
   // Progress of a check, shown while it runs

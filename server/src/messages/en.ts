@@ -11,8 +11,9 @@ export default {
   'reason.embedded_credentials': 'The link hides a login name inside the address',
   'reason.domain_changed': 'Ends at a different site than it starts',
   'reason.opens_app': 'The link tries to open another app ({scheme})',
-  'reason.asks_for_payment': 'The page asks for card details',
-  'reason.asks_for_password': 'The page asks for a password',
+  'reason.asks_for_payment': 'Asks for card details on a little-known site',
+  'reason.asks_for_password': 'Asks for a password on a little-known site',
+  'reason.new_domain': { zero: 'The site was registered today', one: 'The site was registered {count} day ago', other: 'The site was registered {count} days ago' },
   'reason.many_redirects': { one: 'Passed through {count} redirect', other: 'Passed through {count} redirects' },
 
   // Progress of a check, shown while it runs

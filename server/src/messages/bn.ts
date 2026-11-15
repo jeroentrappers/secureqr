@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'লিংকটি ঠিকানার ভেতরে একটি লগইন নাম লুকিয়ে রেখেছে',
   'reason.domain_changed': 'শুরু এক সাইটে, শেষ অন্য সাইটে',
   'reason.opens_app': 'লিংকটি অন্য একটি অ্যাপ খোলার চেষ্টা করে ({scheme})',
-  'reason.asks_for_payment': 'পেজটি কার্ডের তথ্য চায়',
-  'reason.asks_for_password': 'পেজটি পাসওয়ার্ড চায়',
+  'reason.asks_for_payment': 'কম পরিচিত একটি সাইট কার্ডের তথ্য চায়',
+  'reason.asks_for_password': 'কম পরিচিত একটি সাইট পাসওয়ার্ড চায়',
+  'reason.new_domain': { zero: 'সাইটটি আজই নিবন্ধিত হয়েছে', one: 'সাইটটি {count} দিন আগে নিবন্ধিত হয়েছে', other: 'সাইটটি {count} দিন আগে নিবন্ধিত হয়েছে' },
   'reason.many_redirects': { one: '{count}টি রিডাইরেক্ট পার হয়েছে', other: '{count}টি রিডাইরেক্ট পার হয়েছে' },
 
   // Progress of a check, shown while it runs

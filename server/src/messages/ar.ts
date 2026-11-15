@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'يخفي الرابط اسم تسجيل دخول داخل العنوان',
   'reason.domain_changed': 'ينتهي في موقع غير الذي بدأ منه',
   'reason.opens_app': 'يحاول الرابط فتح تطبيق آخر ({scheme})',
-  'reason.asks_for_payment': 'الصفحة تطلب بيانات البطاقة',
-  'reason.asks_for_password': 'الصفحة تطلب كلمة مرور',
+  'reason.asks_for_payment': 'تطلب بيانات البطاقة على موقع غير معروف',
+  'reason.asks_for_password': 'تطلب كلمة مرور على موقع غير معروف',
+  'reason.new_domain': { zero: 'سُجّل الموقع اليوم', other: 'سُجّل الموقع قبل {count} يوم' },
   'reason.many_redirects': {
     zero: 'لم يمرّ بأي إعادة توجيه',
     one: 'مرّ بإعادة توجيه واحدة',

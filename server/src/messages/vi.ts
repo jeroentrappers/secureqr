@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'Link giấu một tên đăng nhập trong địa chỉ',
   'reason.domain_changed': 'Kết thúc ở trang khác với trang ban đầu',
   'reason.opens_app': 'Link cố mở một ứng dụng khác ({scheme})',
-  'reason.asks_for_payment': 'Trang yêu cầu thông tin thẻ',
-  'reason.asks_for_password': 'Trang yêu cầu mật khẩu',
+  'reason.asks_for_payment': 'Yêu cầu thông tin thẻ trên một trang ít người biết',
+  'reason.asks_for_password': 'Yêu cầu mật khẩu trên một trang ít người biết',
+  'reason.new_domain': { zero: 'Trang này mới được đăng ký hôm nay', other: 'Trang này được đăng ký {count} ngày trước' },
   'reason.many_redirects': { other: 'Đi qua {count} lần chuyển hướng' },
 
   // Progress of a check, shown while it runs

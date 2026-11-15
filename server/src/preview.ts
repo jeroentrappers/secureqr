@@ -5,6 +5,7 @@ import { english, type Params } from './i18n.js';
 import { GuardError, resolveTarget, type GuardOptions } from './netguard.js';
 import { startEgressProxy, type EgressProxy } from './proxy.js';
 import type { Reputation, ReputationCheck } from './reputation.js';
+import { noSiteInfo, type SiteInfo } from './sites.js';
 import type { ScreenshotStore } from './store.js';
 import { judge, registrableDomain, type Evidence, type Verdict } from './verdict.js';
 
@@ -127,6 +128,7 @@ export class Previewer {
     private store: ScreenshotStore,
     private reputation: ReputationCheck,
     private cache: ResultCache<KeptResult>,
+    private site: SiteInfo = noSiteInfo,
   ) {
     this.guard = { allowPrivate: cfg.allowPrivate, allowedPorts: cfg.allowedPorts };
   }
@@ -292,13 +294,14 @@ export class Previewer {
   private async reuse(kept: KeptResult, shot: Buffer | null): Promise<PreviewResult> {
     const r = kept.result;
     if (shot && this.store.get(r.id) === null) this.store.put(r.id, shot);
-    let { reputation, verdict } = r;
+    let { reputation } = r;
     const now = await this.reputation([...r.hops.map((h) => h.host), r.finalHost]).catch(() => null);
     // A listing always counts. "Not listed" only replaces the kept answer when every service that answered then answers now.
     if (now && (now.flaggedBy.length > 0 || (now.checked.length > 0 && reputation.checked.every((p) => now.checked.includes(p))))) {
-      if (now.flaggedBy.join() !== reputation.flaggedBy.join()) verdict = judge({ ...kept.evidence, flaggedBy: now.flaggedBy });
       reputation = now;
     }
+    // Judged again with today's lists, and with today's list of well-known sites.
+    const verdict = judge({ ...kept.evidence, flaggedBy: reputation.flaggedBy, wellKnown: this.site.wellKnown(r.finalUrl) });
     return { ...r, screenshotUrl: shot ? r.screenshotUrl : null, reputation, verdict, cached: true };
   }
 
@@ -453,6 +456,12 @@ export class Previewer {
         return reputation;
       };
       let judging: Promise<Reputation>;
+      // How old the final domain is; not asked for well-known sites, and never allowed to hold up the answer.
+      let aging: Promise<number | null> = Promise.resolve(null);
+      const siteAge = (u: string): Promise<number | null> => {
+        if (this.site.wellKnown(u)) return Promise.resolve(null);
+        return Promise.race([this.site.ageDays(hostOf(u)).catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), 3000).unref())]);
+      };
 
       let title = '';
       let asksPassword = false;
@@ -479,6 +488,7 @@ export class Previewer {
         step('redirects', 'done', 'step.redirects', { count: Math.max(0, moved) });
         step('page', 'done', 'step.page_done');
         judging = sumUpBlocklists(); // every site in the chain is known now
+        aging = siteAge(page.url());
 
         // The form check and the picture read the same settled page; do them together.
         step('forms', 'active', 'step.forms');
@@ -509,6 +519,7 @@ export class Previewer {
         const moved = new Set(hops.map((h) => h.url)).size - 1;
         step('redirects', 'done', 'step.redirects', { count: Math.max(0, moved) });
         judging = sumUpBlocklists();
+        aging = siteAge(lastHopUrl);
       }
 
       const finalUrl = committed ? page.url() : lastHopUrl;
@@ -524,7 +535,7 @@ export class Previewer {
       if (cleanHops.length === 0) cleanHops.push({ url: url.href, host: hostOf(url.href), status: null, kind: 'start' });
 
       const finalHost = hostOf(finalUrl);
-      const reputation = await judging;
+      const [reputation, domainAgeDays] = await Promise.all([judging, aging]);
 
       const id = this.store.newId();
       if (shot) this.store.put(id, shot);
@@ -539,6 +550,8 @@ export class Previewer {
         asksPayment,
         flaggedBy: reputation.flaggedBy,
         appScheme,
+        wellKnown: this.site.wellKnown(finalUrl),
+        domainAgeDays,
       };
       const result: PreviewResult = {
         id,

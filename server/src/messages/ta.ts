@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'இணைப்பு முகவரிக்குள் ஒரு உள்நுழைவுப் பெயரை மறைக்கிறது',
   'reason.domain_changed': 'தொடங்கிய தளத்தை விட்டு வேறு தளத்தில் முடிகிறது',
   'reason.opens_app': 'இந்த இணைப்பு வேறொரு ஆப்பைத் திறக்க முயல்கிறது ({scheme})',
-  'reason.asks_for_payment': 'பக்கம் கார்டு விவரங்களைக் கேட்கிறது',
-  'reason.asks_for_password': 'பக்கம் கடவுச்சொல்லைக் கேட்கிறது',
+  'reason.asks_for_payment': 'அதிகம் அறியப்படாத தளம் கார்டு விவரங்களைக் கேட்கிறது',
+  'reason.asks_for_password': 'அதிகம் அறியப்படாத தளம் கடவுச்சொல்லைக் கேட்கிறது',
+  'reason.new_domain': { zero: 'இந்தத் தளம் இன்றுதான் பதிவுசெய்யப்பட்டது', one: 'இந்தத் தளம் {count} நாளுக்கு முன் பதிவுசெய்யப்பட்டது', other: 'இந்தத் தளம் {count} நாட்களுக்கு முன் பதிவுசெய்யப்பட்டது' },
   'reason.many_redirects': { one: '{count} திசைதிருப்பல் வழியாகச் சென்றது', other: '{count} திசைதிருப்பல்கள் வழியாகச் சென்றது' },
 
   // Progress of a check, shown while it runs

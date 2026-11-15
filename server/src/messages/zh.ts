@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': '链接在地址中藏了一个登录名',
   'reason.domain_changed': '最终网站与起始网站不同',
   'reason.opens_app': '链接试图打开另一个应用（{scheme}）',
-  'reason.asks_for_payment': '页面索取银行卡信息',
-  'reason.asks_for_password': '页面索取密码',
+  'reason.asks_for_payment': '在不知名的网站上索取银行卡信息',
+  'reason.asks_for_password': '在不知名的网站上索取密码',
+  'reason.new_domain': { zero: '该网站今天才注册', other: '该网站注册于 {count} 天前' },
   'reason.many_redirects': { other: '经过了 {count} 次跳转' },
 
   // Progress of a check, shown while it runs

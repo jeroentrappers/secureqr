@@ -29,7 +29,16 @@ export interface Evidence {
   flaggedBy?: string[];
   /** Scheme of the app the chain hands over to, if any. */
   appScheme?: string | null;
+  /** The final page is on a widely visited site where not just anyone can publish (see sites.ts). */
+  wellKnown?: boolean;
+  /** Days since the final domain was registered; null or absent when unknown. */
+  domainAgeDays?: number | null;
 }
+
+/** A domain younger than this is a warning sign by itself, and a danger sign with a login or payment form. */
+export const NEW_DOMAIN_DAYS = 30;
+/** Redirects through this many sites are worth a word, unless the link ends on a well-known site. */
+export const MANY_REDIRECTS = 5;
 
 const bareHost = (u: URL) => u.hostname.replace(/^\[|\]$/g, '');
 
@@ -39,10 +48,13 @@ export function registrableDomain(host: string): string {
   return getDomain(host, { allowPrivateDomains: true }) ?? host;
 }
 
+/**
+ * The verdict judges where the link ends, not the way there: short links, tracking redirects and
+ * login pages are normal on well-known sites. Warnings are for what scams actually look like.
+ */
 export function judge(e: Evidence): Verdict {
   const danger: Reason[] = [];
   const caution: Reason[] = [];
-  const start = new URL(e.requestedUrl);
   const final = new URL(e.finalUrl);
   const finalHost = bareHost(final);
 
@@ -65,13 +77,18 @@ export function judge(e: Evidence): Verdict {
   });
   if (hasCreds) danger.push(reason('embedded_credentials'));
 
-  if (registrableDomain(bareHost(start)) !== registrableDomain(finalHost)) {
-    caution.push(reason('domain_changed'));
+  const known = !!e.wellKnown && danger.length === 0;
+  const asksSomething = e.asksPassword || e.asksPayment;
+
+  if (!known && e.domainAgeDays != null && e.domainAgeDays < NEW_DOMAIN_DAYS) {
+    (asksSomething ? danger : caution).push(reason('new_domain', { count: Math.max(0, e.domainAgeDays) }));
   }
   if (e.appScheme) caution.push(reason('opens_app', { scheme: e.appScheme }));
-  if (e.asksPayment) caution.push(reason('asks_for_payment'));
-  if (e.asksPassword) caution.push(reason('asks_for_password'));
-  if (e.redirects >= 3) caution.push(reason('many_redirects', { count: e.redirects }));
+  if (!known) {
+    if (e.asksPayment) caution.push(reason('asks_for_payment'));
+    if (e.asksPassword) caution.push(reason('asks_for_password'));
+    if (e.redirects >= MANY_REDIRECTS) caution.push(reason('many_redirects', { count: e.redirects }));
+  }
 
   return { level: danger.length ? 'danger' : caution.length ? 'caution' : 'ok', reasons: [...danger, ...caution] };
 }

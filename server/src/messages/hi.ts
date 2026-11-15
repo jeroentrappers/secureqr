@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'लिंक पते के अंदर एक लॉगिन नाम छिपाता है',
   'reason.domain_changed': 'शुरुआत से अलग साइट पर ख़त्म होता है',
   'reason.opens_app': 'लिंक कोई दूसरा ऐप खोलने की कोशिश करता है ({scheme})',
-  'reason.asks_for_payment': 'पेज कार्ड की जानकारी माँगता है',
-  'reason.asks_for_password': 'पेज पासवर्ड माँगता है',
+  'reason.asks_for_payment': 'कम जानी-मानी साइट कार्ड की जानकारी माँगती है',
+  'reason.asks_for_password': 'कम जानी-मानी साइट पासवर्ड माँगती है',
+  'reason.new_domain': { zero: 'साइट आज ही रजिस्टर हुई है', one: 'साइट {count} दिन पहले रजिस्टर हुई', other: 'साइट {count} दिन पहले रजिस्टर हुई' },
   'reason.many_redirects': { one: '{count} रीडायरेक्ट से होकर गुज़रा', other: '{count} रीडायरेक्ट से होकर गुज़रा' },
 
   // Progress of a check, shown while it runs

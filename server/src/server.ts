@@ -7,10 +7,13 @@ import type { Config } from './config.js';
 import { pickLanguage, translateError, translator, type Translator } from './i18n.js';
 import { parseScannedUrl, PreviewError, Previewer, type KeptResult, type PreviewResult, type ProgressEvent } from './preview.js';
 import { dnsReputation, type ReputationCheck } from './reputation.js';
+import { siteInfo, type SiteInfo } from './sites.js';
 import { ScreenshotStore } from './store.js';
 
 export interface AppDeps {
   reputation?: ReputationCheck;
+  /** Popularity and age of sites; tests pass noSiteInfo so nothing is downloaded. */
+  site?: SiteInfo;
   logger?: boolean;
 }
 
@@ -18,7 +21,7 @@ export async function buildApp(cfg: Config, deps: AppDeps = {}): Promise<{ app: 
   const app = Fastify({ logger: deps.logger ?? true, trustProxy: cfg.trustProxy, bodyLimit: 8 * 1024 });
   const store = new ScreenshotStore(cfg.screenshotTtlMs);
   const cache = await ResultCache.open<KeptResult>(cfg.cacheDir, cfg.resultTtlMs, cfg.cacheMaxBytes, (msg) => app.log.info(msg));
-  const previewer = new Previewer(cfg, store, deps.reputation ?? dnsReputation((msg) => app.log.info(msg)), cache);
+  const previewer = new Previewer(cfg, store, deps.reputation ?? dnsReputation((msg) => app.log.info(msg)), cache, deps.site ?? siteInfo((msg) => app.log.info(msg)));
 
   const tr = (req: FastifyRequest): Translator => translator(pickLanguage(req.headers['accept-language']));
   const fail = (code: string, message: string, req?: FastifyRequest) => ({ error: { code, message: req ? translateError(tr(req), message) : message } });

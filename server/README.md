@@ -79,8 +79,29 @@ URLs) to those providers, which the server's ordinary DNS resolution does anyway
 Not built, because they need a key, a licence or registration: Google Safe
 Browsing (non-commercial only) / Web Risk, abuse.ch URLhaus and ThreatFox
 (free key), PhishTank, VirusTotal, urlscan.io. OpenPhish's free feed is small
-(300 URLs) and its terms need checking first. Domain age through RDAP would be
-a good extra signal but has no coverage for `.be`.
+(300 URLs) and its terms need checking first.
+
+## Well-known sites and domain age
+
+Warnings are about where a link ends (`src/sites.ts`, `src/verdict.ts`):
+
+- **Well-known sites**: the top 10 000 registrable domains of the
+  [Tranco list](https://tranco-list.eu/) (free, research-grade popularity
+  ranking), downloaded at start and once a day, held in memory. Until it has
+  loaded, no site counts as well known. A list of places where anyone can
+  publish (Google Forms and Sites, Dropbox and OneDrive links, SharePoint,
+  site builders, form services, tunnels, dynamic DNS …) never counts as well
+  known; hosting platforms on the Public Suffix List (`github.io`,
+  `vercel.app` …) need no entry, as each user site there is its own domain.
+  On a well-known site, login and card forms and long redirect chains give no
+  warning.
+- **Domain age**: the registration date of the final domain from RDAP (the
+  registries' public lookup, servers found through IANA's bootstrap file),
+  asked only for sites that are not well known, at most 2.5 s, cached for a
+  week. A domain younger than 30 days is a caution, and a danger with a login
+  or card form. Some registries (`.be`, many other country domains) have no
+  RDAP; then age is simply not judged. Like the blocklists, this reveals the
+  domain name, not the link, to the registry.
 
 ## Result reuse
 

@@ -9,6 +9,7 @@ import type { FastifyInstance } from 'fastify';
 import { loadConfig } from '../src/config.ts';
 import { PreviewError, type Previewer, type PreviewResult } from '../src/preview.ts';
 import { noReputation, type Reputation } from '../src/reputation.ts';
+import { noSiteInfo } from '../src/sites.ts';
 import { buildApp } from '../src/server.ts';
 
 let site: http.Server;
@@ -40,8 +41,8 @@ before(async () => {
   port = (site.address() as AddressInfo).port;
 
   const env = { RATE_LIMIT_PER_MIN: '1000', CHROMIUM_SANDBOX: process.env.CHROMIUM_SANDBOX ?? '1' };
-  open = await buildApp(loadConfig({ ...env, ALLOW_PRIVATE: '1' }), { logger: false, reputation: async () => flagged });
-  strict = await buildApp(loadConfig({ ...env, ALLOWED_PORTS: '*' }), { logger: false, reputation: noReputation });
+  open = await buildApp(loadConfig({ ...env, ALLOW_PRIVATE: '1' }), { logger: false, reputation: async () => flagged, site: noSiteInfo });
+  strict = await buildApp(loadConfig({ ...env, ALLOWED_PORTS: '*' }), { logger: false, reputation: noReputation, site: noSiteInfo });
 });
 
 after(async () => {
@@ -67,7 +68,7 @@ test('follows http and script redirects, screenshots the final page, judges it',
   assert.equal(r.title, 'Sign in');
   assert.equal(r.https, false);
   assert.equal(r.verdict.level, 'danger');
-  assert.deepEqual(r.verdict.reasons.map((x) => x.code), ['not_https', 'ip_address', 'domain_changed', 'asks_for_password', 'many_redirects']);
+  assert.deepEqual(r.verdict.reasons.map((x) => x.code), ['not_https', 'ip_address', 'asks_for_password']);
 
   assert.match(r.screenshotUrl ?? '', /^\/v1\/screenshots\/[0-9a-f]{16}\.jpg$/);
   const img = await open.app.inject({ method: 'GET', url: r.screenshotUrl! });
@@ -142,13 +143,13 @@ test('answers kept on disk are reused after a restart, picture included', async 
   const u = `http://127.0.0.1:${port}/counted#disk`;
   const before = visits;
   try {
-    const one = await buildApp(loadConfig(env), { logger: false, reputation: noReputation });
+    const one = await buildApp(loadConfig(env), { logger: false, reputation: noReputation, site: noSiteInfo });
     const first = (await post(one.app, u)).json() as PreviewResult;
     await one.app.close();
     assert.equal(first.cached, false);
     assert.equal((await readdir(dir)).length, 1);
 
-    const two = await buildApp(loadConfig(env), { logger: false, reputation: noReputation });
+    const two = await buildApp(loadConfig(env), { logger: false, reputation: noReputation, site: noSiteInfo });
     try {
       const again = (await post(two.app, u)).json() as PreviewResult;
       assert.equal(again.cached, true);
@@ -168,7 +169,7 @@ test('answers kept on disk are reused after a restart, picture included', async 
 
 test('spare tabs are opened ahead of a check and replaced as they are used', async () => {
   const env = { RATE_LIMIT_PER_MIN: '1000', CHROMIUM_SANDBOX: process.env.CHROMIUM_SANDBOX ?? '1', ALLOW_PRIVATE: '1', WARM_PAGES: '2' };
-  const warm = await buildApp(loadConfig(env), { logger: false, reputation: noReputation });
+  const warm = await buildApp(loadConfig(env), { logger: false, reputation: noReputation, site: noSiteInfo });
   const spare = () => (warm.previewer as unknown as { spare: Promise<{ page: { isClosed(): boolean } }>[] }).spare;
   try {
     warm.previewer.warm();
@@ -281,7 +282,7 @@ test('the stream refuses bad links with a plain error and reports later failures
 
 test('with app keys configured, the preview endpoints refuse callers without one', async () => {
   const env = { RATE_LIMIT_PER_MIN: '1000', CHROMIUM_SANDBOX: process.env.CHROMIUM_SANDBOX ?? '1', ALLOW_PRIVATE: '1', API_KEYS: 'first-key, second-key' };
-  const keyed = await buildApp(loadConfig(env), { logger: false, reputation: noReputation });
+  const keyed = await buildApp(loadConfig(env), { logger: false, reputation: noReputation, site: noSiteInfo });
   try {
     const call = (path: string, key?: string) =>
       keyed.app.inject({ method: 'POST', url: path, payload: { url: `http://localhost:${port}/plain#keyed` }, headers: key === undefined ? {} : { 'x-secureqr-key': key } });

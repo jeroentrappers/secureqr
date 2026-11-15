@@ -11,8 +11,9 @@ const messages: Catalog = {
   'reason.embedded_credentials': 'లింక్ చిరునామాలో లాగిన్ పేరును దాచిపెడుతోంది',
   'reason.domain_changed': 'మొదలైన సైట్ కాకుండా వేరే సైట్‌లో ముగుస్తుంది',
   'reason.opens_app': 'లింక్ మరో యాప్‌ను తెరవడానికి ప్రయత్నిస్తోంది ({scheme})',
-  'reason.asks_for_payment': 'పేజీ కార్డ్ వివరాలు అడుగుతోంది',
-  'reason.asks_for_password': 'పేజీ పాస్‌వర్డ్ అడుగుతోంది',
+  'reason.asks_for_payment': 'అంతగా తెలియని సైట్ కార్డ్ వివరాలు అడుగుతోంది',
+  'reason.asks_for_password': 'అంతగా తెలియని సైట్ పాస్‌వర్డ్ అడుగుతోంది',
+  'reason.new_domain': { zero: 'ఈ సైట్ ఈ రోజే నమోదైంది', one: 'ఈ సైట్ {count} రోజు క్రితం నమోదైంది', other: 'ఈ సైట్ {count} రోజుల క్రితం నమోదైంది' },
   'reason.many_redirects': { one: '{count} రీడైరెక్ట్ గుండా వెళ్లింది', other: '{count} రీడైరెక్ట్‌ల గుండా వెళ్లింది' },
 
   // Progress of a check, shown while it runs
