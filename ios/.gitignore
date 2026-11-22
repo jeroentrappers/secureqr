@@ -2,6 +2,7 @@
 *.xcodeproj
 *.xcworkspace
 SecureQR/Info.plist
+SecureQR/SecureQR.entitlements
 
 # Xcode
 DerivedData/
